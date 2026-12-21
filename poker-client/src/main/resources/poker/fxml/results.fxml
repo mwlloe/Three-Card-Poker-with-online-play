@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- screen 3: Results/round Summary. every fx:id must match an @FXML field in ResultsController -->
+<!-- networking change: one player per client, so the player 2 panel is gone and the ids lost their "player1" prefix -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="poker.controller.ResultsController" styleClass="screen">
+
+    <top>
+        <VBox spacing="8" styleClass="top-area">
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header-bar">
+                <Label text="ROUND SUMMARY" styleClass="header-title"/>
+                <Label text="1  Bet" styleClass="phase-chip"/>
+                <Label text="2  Decide" styleClass="phase-chip"/>
+                <Label text="▶ 3  Results" styleClass="phase-chip, phase-chip-active"/>
+            </HBox>
+            <Label fx:id="summaryLabel" maxWidth="Infinity" wrapText="true" styleClass="message-bar"
+                   text="Round complete."/>
+            <!-- networking change: shows an ERROR sent by the server (hidden when there is none) -->
+            <Label fx:id="statusLabel" maxWidth="Infinity" wrapText="true" styleClass="message-bar, message-error"
+                   visible="false" managed="false"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12" styleClass="table-area">
+
+            <VBox alignment="CENTER" spacing="6" styleClass="dealer-panel">
+                <Label text="DEALER'S FINAL HAND" styleClass="panel-title"/>
+                <HBox fx:id="dealerCardsBox" alignment="CENTER" spacing="10">
+                    <Label text="-" styleClass="card, card-empty"/>
+                    <Label text="-" styleClass="card, card-empty"/>
+                    <Label text="-" styleClass="card, card-empty"/>
+                </HBox>
+                <Label fx:id="dealerHandLabel" text="—"/>
+                <Label fx:id="dealerQualifiesLabel" text="—"/>
+            </VBox>
+
+            <HBox spacing="12">
+                <!-- ===== your result (was player 1) ===== -->
+                <VBox spacing="6" styleClass="player-panel" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label fx:id="playerTitleLabel" text="YOUR HAND" styleClass="panel-title"/>
+                    <HBox fx:id="playerCardsBox" alignment="CENTER" spacing="8">
+                        <Label text="-" styleClass="card, card-empty"/>
+                        <Label text="-" styleClass="card, card-empty"/>
+                        <Label text="-" styleClass="card, card-empty"/>
+                    </HBox>
+                    <Label fx:id="playerHandLabel" text="-"/>
+                    <GridPane hgap="14" vgap="4">
+                        <Label text="Ante" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="playerAnteLabel" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Play" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="playerPlayLabel" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Pair Plus" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="playerPairPlusLabel" text="-" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Round total" styleClass="strong" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="playerRoundTotalLabel" text="-" styleClass="strong"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Total winnings" styleClass="strong" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <Label fx:id="playerTotalWinningsLabel" text="-" styleClass="strong"
+                               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER" spacing="16">
+                <Button fx:id="nextRoundButton" text="Play Another Round" onAction="#onPlayAnotherRound"
+                        styleClass="primary-button"/>
+                <!-- networking change: Main Menu became Disconnect -->
+                <Button fx:id="disconnectButton" text="Disconnect" onAction="#onDisconnect"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

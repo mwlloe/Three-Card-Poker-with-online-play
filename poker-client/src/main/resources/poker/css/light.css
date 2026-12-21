@@ -1,0 +1,113 @@
+/* THEME 2: LIGHT (high contrast) - white and blue
+   uses the SAME class names as casino.css; only the colors differ */
+
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+    -fx-base: #ffffff;
+    -fx-background: #ffffff;
+    -fx-control-inner-background: #ffffff;
+    -fx-text-background-color: #000000;
+}
+
+.screen { -fx-background-color: #ffffff; }
+
+/* ---------- text ---------- */
+.title        { -fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: #0b2a6f; }
+.subtitle     { -fx-font-size: 15px; -fx-text-fill: #333333; }
+.suits        { -fx-font-size: 28px; -fx-text-fill: #000000; }
+.panel-title  { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0b2a6f; }
+.strong       { -fx-font-weight: bold; }
+
+/* ---------- header and messages ---------- */
+.header-bar   { -fx-padding: 8 14 8 14; -fx-background-color: #e8eefc;
+                -fx-border-color: #0b2a6f; -fx-border-width: 0 0 2 0; }
+.header-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0b2a6f; }
+.top-area     { -fx-padding: 0 0 4 0; }
+.footer-bar   { -fx-padding: 10 16 10 16; }
+.table-area   { -fx-padding: 12 16 12 16; }
+
+.phase-chip        { -fx-padding: 3 12 3 12; -fx-border-color: #555555; -fx-border-radius: 12;
+                     -fx-background-radius: 12; -fx-text-fill: #000000; }
+.phase-chip-active { -fx-background-color: #0b2a6f; -fx-border-color: #0b2a6f;
+                     -fx-text-fill: #ffffff; -fx-font-weight: bold; }
+
+.message-bar  { -fx-padding: 8 14 8 14; -fx-background-color: #ffc68e; -fx-background-radius: 4;
+                -fx-border-color: #000000; -fx-border-radius: 4;
+                -fx-text-fill: #000000; -fx-font-weight: bold; }
+
+/* ---------- panels ---------- */
+.dealer-panel, .player-panel {
+    -fx-padding: 12;
+    -fx-background-color: #f3f6ff;
+    -fx-background-radius: 10;
+    -fx-border-color: #0b2a6f;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+}
+
+/* ---------- cards ---------- */
+.card {
+    -fx-pref-width: 56; -fx-min-width: 56; -fx-pref-height: 80; -fx-min-height: 80;
+    -fx-alignment: center; -fx-font-size: 20px; -fx-font-weight: bold;
+    -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-width: 1.5;
+}
+.card-back  { -fx-background-color: #c9d3ee; -fx-border-color: #0b2a6f; -fx-text-fill: #0b2a6f; }
+.card-empty { -fx-background-color: transparent; -fx-border-color: #555555;
+              -fx-border-style: segments(5, 4); -fx-text-fill: #555555; }
+.card-face  { -fx-background-color: white; -fx-border-color: #000000; -fx-text-fill: #000000; }
+.card-red   { -fx-text-fill: #b00020; }
+
+/* ---------- buttons and inputs ---------- */
+.primary-button { -fx-background-color: #0b2a6f; -fx-text-fill: #ffffff; -fx-font-weight: bold;
+                  -fx-font-size: 16px; -fx-background-radius: 6; }
+.primary-button:hover { -fx-background-color: #1a46a8; }
+.primary-button:disabled { -fx-opacity: 0.45; }
+
+/* visible keyboard focus for accessibility */
+.button:focused, .combo-box-base:focused, .check-box:focused {
+    -fx-border-color: #ff6f00; -fx-border-width: 3; -fx-border-radius: 6;
+}
+
+.error-field { -fx-border-color: #b00020; -fx-border-width: 3; }
+
+.win-text  { -fx-text-fill: #0a6b1e; -fx-font-weight: bold; }
+.loss-text { -fx-text-fill: #b00020; -fx-font-weight: bold; }
+
+.rules-scroll  { -fx-background-color: transparent; }
+.rules-content { -fx-padding: 16 24 16 24; }
+
+/* dimmed cards (a folded hand) and the deck label */
+.card-folded { -fx-opacity: 0.55; }
+.deck        { -fx-font-size: 13px; }
+
+/* warning state of the message bar (the text also starts with a warning symbol) */
+.message-warning { -fx-border-color: #b00020; -fx-border-width: 3; -fx-border-radius: 4; }
+
+/* ---------- some more additions ---------- */
+
+/* connection status text, the text also names the state so color is never the only signal */
+.status-ok   { -fx-text-fill: #0a6b1e; -fx-font-weight: bold; }
+.status-bad  { -fx-text-fill: #b00020; -fx-font-weight: bold; }
+.status-idle { -fx-text-fill: #333333; -fx-font-weight: bold; }
+
+/* inline message under a connect field or a wager spinner */
+.field-error { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #b00020; }
+
+/* connect failure box on the connect screen and server error line on the results screen */
+.error-banner { -fx-padding: 8 14 8 14; -fx-background-color: #fdecea; -fx-background-radius: 4;
+                -fx-border-color: #b00020; -fx-border-radius: 4; -fx-border-width: 2;
+                -fx-text-fill: #000000; -fx-font-weight: bold; }
+
+/* error state of the message bar, the text also starts with ERROR */
+.message-error { -fx-background-color: #fdecea; -fx-text-fill: #000000;
+                 -fx-border-color: #b00020; -fx-border-width: 3; -fx-border-radius: 4; }
+
+/* raw protocol strip at the bottom of the game screen (> sent, < received) */
+.mini-title   { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #0b2a6f; }
+.traffic-area { -fx-font-family: "Consolas", "Monospaced"; -fx-font-size: 11px;
+                -fx-control-inner-background: #f3f6ff; -fx-text-inner-color: #000000; }
+
+/* connection lost dialog */
+.dialog-pane > .header-panel { -fx-background-color: #fdecea; }
+.dialog-pane > .header-panel .label { -fx-text-fill: #000000; -fx-font-weight: bold; }

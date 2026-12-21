@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="poker.server.ui.ServerController" styleClass="root-pane">
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+
+    <top>
+        <VBox spacing="10" styleClass="panel">
+            <padding>
+                <Insets top="10" right="12" bottom="10" left="12"/>
+            </padding>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="DEALERD" styleClass="title"/>
+                <Label text="3-card poker server" styleClass="subtitle"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" text="STOPPED" styleClass="status-stopped"/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Port:" styleClass="field-label"/>
+                <TextField fx:id="portField" text="5000" prefColumnCount="6"/>
+                <Button fx:id="startStopButton" text="START SERVER" onAction="#onStartStop" styleClass="primary-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="listeningLabel" text="Listening port: -" styleClass="field-label"/>
+                <Label fx:id="countLabel" text="Connected clients: 0" styleClass="field-label"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.45" styleClass="split">
+            <VBox spacing="6">
+                <padding>
+                    <Insets top="10" right="4" bottom="0" left="0"/>
+                </padding>
+                <Label text="CONNECTED CLIENTS" styleClass="panel-title"/>
+                <ListView fx:id="clientList" VBox.vgrow="ALWAYS" styleClass="client-list"/>
+            </VBox>
+            <VBox spacing="6">
+                <padding>
+                    <Insets top="10" right="0" bottom="0" left="4"/>
+                </padding>
+                <Label text="SERVER LOG" styleClass="panel-title"/>
+                <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                    <Tab text="Activity">
+                        <TextArea fx:id="activityArea" editable="false" wrapText="true" styleClass="log-area"/>
+                    </Tab>
+                    <Tab text="Errors">
+                        <TextArea fx:id="errorArea" editable="false" wrapText="true" styleClass="log-area"/>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

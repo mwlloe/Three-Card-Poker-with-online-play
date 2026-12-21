@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- screen 1: Connect (this was the Welcome/Main Menu screen) -->
+<!-- networking change: the controller is now ConnectController and START GAME became a connection form plus CONNECT -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="poker.controller.ConnectController" styleClass="screen">
+    <center>
+        <VBox alignment="CENTER" spacing="16">
+            <Label text="3-CARD POKER" styleClass="title"/>
+            <Label text="♠️   ♥️   ♦️   ♣" styleClass="suits"/>
+            <Label text="Test your skills against the dealer - connect to a poker server and play" styleClass="subtitle"/>
+
+            <!-- networking change: server host, port and player name, each with its own inline message -->
+            <GridPane hgap="12" vgap="2" alignment="CENTER" maxWidth="-Infinity">
+                <Label text="Server host" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="hostField" prefWidth="240" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label fx:id="hostError" styleClass="field-error" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Server port" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="portField" prefWidth="240" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label fx:id="portError" styleClass="field-error" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Player name" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="nameField" prefWidth="240" promptText="1-16 letters, digits or _"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label fx:id="nameError" styleClass="field-error" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Button fx:id="connectButton" text="CONNECT" onAction="#onConnect"
+                    styleClass="primary-button" prefWidth="240" prefHeight="44"/>
+
+            <!-- networking change: connection status line and the box that explains a failed connection -->
+            <Label fx:id="statusLabel" text="● Status: IDLE" styleClass="status-idle"/>
+            <Label fx:id="errorLabel" wrapText="true" maxWidth="460" styleClass="error-banner"
+                   visible="false" managed="false"/>
+
+            <Button fx:id="rulesButton" text="How to Play" onAction="#onRules" prefWidth="240"/>
+            <Button fx:id="exitButton" text="Exit" onAction="#onExit" prefWidth="240"/>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="footer-bar">
+            <Label text="Theme:"/>
+            <ComboBox fx:id="themeBox"/>
+            <CheckBox fx:id="reduceMotionBox" text="Reduce motion" onAction="#onReduceMotionChanged"/>
+        </HBox>
+    </bottom>
+</BorderPane>

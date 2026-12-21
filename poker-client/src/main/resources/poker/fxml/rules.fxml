@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Extra screen: How to Play -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="poker.controller.RulesController" styleClass="screen">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="header-bar">
+            <Label text="HOW TO PLAY" styleClass="header-title"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="rules-scroll">
+            <VBox spacing="10" styleClass="rules-content">
+                <Label text="The goal" styleClass="panel-title"/>
+                <Label wrapText="true"
+                       text="Each player plays on their own against the dealer. Beat the dealer's three-card hand to win."/>
+
+                <Label text="Betting" styleClass="panel-title"/>
+                <Label wrapText="true"
+                       text="Ante: required, $5 to $25 in $5 steps.  Pair Plus: optional side bet, $5 to $25 in $5 steps (judged on your own hand only, the dealer is ignored).  After you see your cards, either PLAY (a second wager equal to your Ante) or FOLD (you lose your Ante and Pair Plus)."/>
+
+                <Label text="The dealer" styleClass="panel-title"/>
+                <Label wrapText="true"
+                       text="The dealer needs Queen-high or better to qualify. If the dealer does not qualify, your Play wager and your Ante are both returned (no win or loss), and Pair Plus is still paid or lost on your own hand. If the dealer qualifies, the better hand wins both the Ante and the Play wager at even money, the worse hand loses both, and a tie returns both."/>
+
+                <Label text="Hand rankings (best to worst)" styleClass="panel-title"/>
+                <Label wrapText="true"
+                       text="1. Straight Flush   2. Three of a Kind   3. Straight   4. Flush   5. Pair   6. High Card"/>
+
+                <Label text="Pair Plus payouts" styleClass="panel-title"/>
+                <GridPane hgap="30" vgap="4">
+                    <Label text="Straight Flush" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label text="40 to 1" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Three of a Kind" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label text="30 to 1" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Straight" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label text="6 to 1" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Flush" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label text="3 to 1" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Pair" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label text="1 to 1" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <!-- networking change: explains the client and server split -->
+                <Label text="Who decides?" styleClass="panel-title"/>
+                <Label wrapText="true"
+                       text="The server shuffles, deals, ranks the hands and pays out. Your client only sends your choices (BET, PLAY, FOLD) and shows what the server answers."/>
+            </VBox>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" styleClass="footer-bar">
+            <Button text="↪️ Back" onAction="#onBack"/>
+        </HBox>
+    </bottom>
+</BorderPane>

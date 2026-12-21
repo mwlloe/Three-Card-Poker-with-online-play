@@ -1,0 +1,87 @@
+/* server window: same felt-green and gold palette as the client so the two programs look like one game */
+.root-pane {
+    -fx-background-color: #0f3a25;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+}
+
+.panel {
+    -fx-background-color: #00b050;
+    -fx-border-color: #8b4500;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.title {
+    -fx-text-fill: #f2b705;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.subtitle, .field-label {
+    -fx-text-fill: #1d1d1d;
+    -fx-font-weight: bold;
+}
+
+.panel-title {
+    -fx-text-fill: #f2b705;
+    -fx-font-weight: bold;
+}
+
+.status-running, .status-stopped {
+    -fx-font-weight: bold;
+    -fx-padding: 3 12 3 12;
+    -fx-background-radius: 12;
+}
+
+.status-running {
+    -fx-background-color: #119a1f;
+    -fx-text-fill: white;
+}
+
+.status-stopped {
+    -fx-background-color: #5a1a14;
+    -fx-text-fill: #ff8a7a;
+}
+
+.button {
+    -fx-background-color: #119a1f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.primary-button {
+    -fx-background-color: #ffa500;
+    -fx-text-fill: #1d1d1d;
+}
+
+.button:disabled, .text-field:disabled {
+    -fx-opacity: 0.55;
+}
+
+.client-list, .log-area {
+    -fx-font-family: "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-font-size: 12px;
+}
+
+.log-area {
+    -fx-control-inner-background: #0a1f15;
+    -fx-text-fill: #9be29b;
+    -fx-highlight-fill: #8b4500;
+}
+
+.client-list {
+    -fx-control-inner-background: #0a1f15;
+}
+
+.client-list .list-cell {
+    -fx-text-fill: #f2b705;
+    -fx-background-color: transparent;
+}
+
+.client-list .list-cell:filled:selected {
+    -fx-background-color: #8b4500;
+}
+
+.split {
+    -fx-background-color: transparent;
+}
