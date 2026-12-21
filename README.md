@@ -1,3 +1,9 @@
+## Demo Video
+
+Watch the Three Card Poker application demo:
+
+https://github.com/user-attachments/assets/b76c1626-87fa-4d25-bb94-307e6a784561
+
 # 3-Card Poker NETWORKED
 
 This app turns the Three Card Poker game into two JavaFX programs that talk over TCP sockets
